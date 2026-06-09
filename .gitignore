@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+capsule-backend/.env
+capsule-frontend/.env.local
+
+# Build output
+.next/
+out/
+dist/
+build/
+
+# Local data
+capsule-backend/.data/
+*.tsbuildinfo
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Cursor assets (local screenshots)
+assets/
+
+# Archives
+*.zip

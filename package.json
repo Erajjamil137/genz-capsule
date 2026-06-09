@@ -1,0 +1,12 @@
+{
+  "name": "genz-capsule",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev --prefix capsule-frontend\" \"npm run dev --prefix capsule-backend\"",
+    "dev:web": "npm run dev --prefix capsule-frontend",
+    "dev:api": "npm run dev --prefix capsule-backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

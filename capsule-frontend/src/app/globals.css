@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #810b38;
+  --color-bg: #f1e2d1;
+  --color-secondary: #dcc3aa;
+  --color-dark: #541a1a;
+  --color-light: #f1e2d1;
+  --color-surface: #faf6f0;
+  --shadow-soft: 0 8px 32px rgba(84, 26, 26, 0.08);
+  --shadow-lift: 0 12px 40px rgba(129, 11, 56, 0.12);
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-poppins);
+  --color-capsule-primary: #810b38;
+  --color-capsule-bg: #f1e2d1;
+  --color-capsule-secondary: #dcc3aa;
+  --color-capsule-dark: #541a1a;
+  --color-capsule-light: #f1e2d1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-dark);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+/* Readable text on light cream background */
+.text-body {
+  color: #541a1a;
+}
+.text-muted {
+  color: #541a1a;
+  opacity: 0.78;
+}
+.text-accent {
+  color: #810b38;
+}
+.text-light {
+  color: #f1e2d1;
+}
+
+.glass-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid #dcc3aa;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #f1e2d1;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-dark);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.chip {
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.chip-selected {
+  background: var(--color-primary);
+  color: #f1e2d1;
+  border-color: var(--color-primary);
+}
+
+.chip-unselected {
+  background: #fff;
+  color: var(--color-dark);
+  border-color: var(--color-secondary);
+}
+
+.chip-unselected:hover {
+  border-color: var(--color-primary);
+  transform: scale(1.03);
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.float-doodle {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(12px, -8px) scale(1.05);
+  }
+}
+
+.blob-shape {
+  animation: blob-drift 8s ease-in-out infinite;
+}

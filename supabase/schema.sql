@@ -1,0 +1,4 @@
+-- Gen-Z Capsule — run the migration in Supabase SQL Editor:
+--   supabase/migrations/20250608000000_initial_schema.sql
+--
+-- This file is kept for reference. Use the migration file for new projects.
