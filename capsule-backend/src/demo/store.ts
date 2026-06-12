@@ -224,7 +224,10 @@ export const demoStore = {
     const db = await load();
     return roomId ? db.capsules.filter((c) => c.room_id === roomId) : db.capsules;
   },
-  async uploadPhoto(_userId, file) {
+  async uploadPhoto(
+    _userId: string,
+    file: { data: Buffer; mime: string; filename: string },
+  ) {
     const b64 = file.data.toString("base64");
     return `data:${file.mime};base64,${b64}`;
   },

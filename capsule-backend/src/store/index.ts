@@ -15,7 +15,7 @@ function getStore(): DataStore {
 
 export const store: DataStore = new Proxy({} as DataStore, {
   get(_target, prop) {
-    const impl = getStore() as Record<string | symbol, unknown>;
+    const impl = getStore() as unknown as Record<string | symbol, unknown>;
     const value = impl[prop];
     return typeof value === "function" ? (value as (...args: unknown[]) => unknown).bind(getStore()) : value;
   },

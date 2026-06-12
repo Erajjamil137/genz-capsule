@@ -130,9 +130,14 @@ export const supabaseStore: DataStore = {
       .eq("user_id", userId);
     if (error) throw error;
     return (data ?? [])
-      .map((row) => row.rooms as Record<string, unknown> | null)
-      .filter(Boolean)
-      .map((r) => mapRoom(r!));
+      .map((row) => {
+        const rooms = row.rooms as Record<string, unknown> | Record<string, unknown>[] | null;
+        if (!rooms) return null;
+        if (Array.isArray(rooms)) return rooms[0] ?? null;
+        return rooms;
+      })
+      .filter((r): r is Record<string, unknown> => Boolean(r))
+      .map((r) => mapRoom(r));
   },
 
   async joinRoomByInvite(inviteCode: string, userId: string) {
@@ -325,7 +330,10 @@ export const supabaseStore: DataStore = {
     return (data ?? []).map(mapCapsule);
   },
 
-  async uploadPhoto(userId, file) {
+  async uploadPhoto(
+    userId: string,
+    file: { data: Buffer; mime: string; filename: string },
+  ) {
     const ext = file.filename.split(".").pop() ?? "jpg";
     const path = `${userId}/${Date.now()}-${nanoid(6)}.${ext}`;
     const { error } = await getSupabaseAdmin().storage.from("photo-dumps").upload(path, file.data, {
