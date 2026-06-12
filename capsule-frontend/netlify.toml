@@ -1,0 +1,9 @@
+# Netlify — Next.js runtime (required for SSR, middleware, dynamic routes)
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

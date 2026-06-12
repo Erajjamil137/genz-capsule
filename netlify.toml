@@ -1,0 +1,11 @@
+# Monorepo: Netlify builds the Next.js app from capsule-frontend/
+# In Netlify UI you can also set Base directory = capsule-frontend instead.
+[build]
+  base = "capsule-frontend"
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
